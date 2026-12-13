@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nexa - AI Trading</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- BACKGROUND METEOR -->
+    <div class="bg-meteor">
+        <div class="meteor m1"></div>
+        <div class="meteor m2"></div>
+        <div class="meteor m3"></div>
+        <div class="meteor m4"></div>
+        <div class="meteor m5"></div>
+        <div class="meteor m6"></div>
+        <div class="meteor m7"></div>
+        <div class="meteor m8"></div>
+    </div>
+
+    <!-- HEADER -->
+    <div class="app-header">
+        <div class="logo-container">
+            <div class="logo-icon" id="custom-logo">N</div>
+            <div class="logo-text">Nexa<span>.</span></div>
+        </div>
+        <div class="subtitle">AI TRADING ASSISTANT</div>
+        <div class="header-glow"></div>
+    </div>
+
+    <div class="main-content">
+        
+        <!-- TAB 1: WATCHLIST & NEWS -->
+        <div id="tab-watchlist" class="tab-content active">
+            <div class="news-section">
+                <div class="news-header">
+                    <h3><i class="fa-solid fa-newspaper"></i> Berita Pasar</h3>
+                    <span class="live-badge">LIVE</span>
+                </div>
+                <div id="news-container" class="news-scroll">
+                    <div class="news-card"><i class="fa-solid fa-spinner fa-spin"></i> Memuat...</div>
+                </div>
+            </div>
+
+            <div class="watchlist-header">
+                <h2>My Watchlist</h2>
+                <div class="market-tabs" id="market-tabs-container"></div>
+            </div>
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="search-input" placeholder="Cari aset..." onkeyup="cariPair()">
+            </div>
+            <div id="watchlist-container"></div>
+        </div>
+
+        <!-- TAB 2: QUANT (CHAT) -->
+        <div id="tab-quant" class="tab-content">
+            <div class="model-selector" onclick="toggleModelMenu()">
+                <div class="model-info">
+                    <span class="model-icon">✨</span>
+                    <span id="selected-model-text">Gemini 1.5 Flash</span>
+                </div>
+                <span class="arrow">▼</span>
+            </div>
+            <div id="model-menu" class="model-menu" style="display: none;">
+                <div class="model-option" onclick="pilihModel('gemini-1.5-flash', 'Gemini 1.5 Flash')">
+                    <div class="model-name">Gemini 1.5 Flash <span class="badge" style="background:#089981;">Tercepat</span></div>
+                </div>
+                <div class="model-option" onclick="pilihModel('gemini-1.5-pro', 'Gemini 1.5 Pro')">
+                    <div class="model-name">Gemini 1.5 Pro <span class="badge">Pintar</span></div>
+                </div>
+            </div>
+            <div class="chat-box" id="chat-box">
+                <div class="message ai">
+                    <div class="ai-name">Nexa AI</div>
+                    Halo! Pilih aset dulu di Watchlist, lalu tanya saya apa saja.
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Tanya Nexa AI...">
+                <button onclick="kirimPesanAI()">↑</button>
+            </div>
+        </div>
+
+        <!-- TAB 3: MENU -->
+        <div id="tab-menu" class="tab-content">
+            <div class="menu-header"><h2>Menu</h2></div>
+            
+            <div class="quick-filters">
+                <button>Tren</button><button>Momentum</button><button>Volume & Orderflow</button><button>SMC & ICT</button>
+            </div>
+
+            <div class="menu-section">
+                <div class="section-title">UMUM</div>
+                <div class="menu-list">
+                    <div class="menu-item" onclick="bukaSubMenu('sub-pengaturan')">
+                        <div class="menu-icon"><i class="fa-solid fa-gear"></i></div>
+                        <div class="menu-text">Pengaturan</div>
+                        <i class="fa-solid fa-chevron-right menu-arrow"></i>
+                    </div>
+                    <div class="menu-item" onclick="bukaSubMenu('sub-notifikasi')">
+                        <div class="menu-icon"><i class="fa-solid fa-bell"></i></div>
+                        <div class="menu-text">Notifikasi</div>
+                        <i class="fa-solid fa-chevron-right menu-arrow"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <div class="section-title">DUKUNGAN</div>
+                <div class="menu-list">
+                    <div class="menu-item" onclick="bukaSubMenu('sub-bantuan')">
+                        <div class="menu-icon"><i class="fa-solid fa-circle-question"></i></div>
+                        <div class="menu-text">Bantuan dan dukungan</div>
+                        <i class="fa-solid fa-chevron-right menu-arrow"></i>
+                    </div>
+                    <div class="menu-item" onclick="bukaSubMenu('sub-tentang')">
+                        <div class="menu-icon"><i class="fa-solid fa-circle-info"></i></div>
+                        <div class="menu-text">Tentang Nexa</div>
+                        <i class="fa-solid fa-chevron-right menu-arrow"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <div class="section-title">LEGAL</div>
+                <div class="menu-list">
+                    <div class="menu-item" onclick="bukaSubMenu('sub-ketentuan')">
+                        <div class="menu-icon"><i class="fa-solid fa-file-lines"></i></div>
+                        <div class="menu-text">Ketentuan Layanan</div>
+                        <i class="fa-solid fa-arrow-up-right-from-square menu-arrow"></i>
+                    </div>
+                    <div class="menu-item" onclick="bukaSubMenu('sub-privasi')">
+                        <div class="menu-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="menu-text">Kebijakan Privasi</div>
+                        <i class="fa-solid fa-arrow-up-right-from-square menu-arrow"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SUB-HALAMAN -->
+        <div id="sub-notifikasi" class="sub-page">
+            <div class="sub-header"><button onclick="tutupSubMenu()"><i class="fa-solid fa-arrow-left"></i></button><h2>Notifikasi</h2></div>
+            <div class="sub-content">
+                <div class="menu-list" style="margin-bottom:20px;">
+                    <div class="menu-item">
+                        <div class="menu-icon"><i class="fa-solid fa-bell-slash"></i></div>
+                        <div class="menu-text">Notifikasi di ponsel ini</div>
+                        <span class="badge-status">Nonaktif</span>
+                    </div>
+                </div>
+                <div class="section-title">KIRIMI SAYA</div>
+                <div class="menu-list">
+                    <div class="menu-item" onclick="toggleNotif(this)">
+                        <div class="menu-icon"><i class="fa-solid fa-bell"></i></div>
+                        <div class="menu-text">Peringatan</div>
+                        <div class="toggle"></div>
+                    </div>
+                    <div class="menu-item" onclick="toggleNotif(this)">
+                        <div class="menu-icon"><i class="fa-solid fa-star"></i></div>
+                        <div class="menu-text">Balasan Quant</div>
+                        <div class="toggle"></div>
+                    </div>
+                </div>
+                <button class="btn-outline" style="margin-top:20px;"><i class="fa-regular fa-paper-plane"></i> Kirim notifikasi uji</button>
+            </div>
+        </div>
+
+        <div id="sub-ketentuan" class="sub-page">
+            <div class="sub-header"><button onclick="tutupSubMenu()"><i class="fa-solid fa-arrow-left"></i></button><h2>Ketentuan Layanan</h2></div>
+            <div class="sub-content" style="color:#d1d4dc; font-size:14px; line-height:1.6;">
+                <b>1. Penerimaan Ketentuan</b><br>Dengan menggunakan Nexa, Anda setuju terikat dengan ketentuan ini.<br><br>
+                <b>2. Risiko Trading</b><br>Nexa hanyalah alat bantu analisis. Segala kerugian trading adalah tanggung jawab pengguna.<br><br>
+                <b>3. Batasan Tanggung Jawab</b><br>Kami tidak menjamin keakuratan data dari pihak ketiga.
+            </div>
+        </div>
+        <div id="sub-privasi" class="sub-page">
+            <div class="sub-header"><button onclick="tutupSubMenu()"><i class="fa-solid fa-arrow-left"></i></button><h2>Kebijakan Privasi</h2></div>
+            <div class="sub-content" style="color:#d1d4dc; font-size:14px; line-height:1.6;">
+                <b>1. Data Pengguna</b><br>Kami tidak menyimpan data pribadi Anda. Semua riwayat chat ada di HP Anda.<br><br>
+                <b>2. API AI</b><br>Percakapan diproses oleh Google Gemini. Kami tidak menjual data Anda.
+            </div>
+        </div>
+        
+        <div id="sub-tentang" class="sub-page"><div class="sub-header"><button onclick="tutupSubMenu()"><i class="fa-solid fa-arrow-left"></i></button><h2>Tentang Nexa</h2></div><div class="sub-content" style="text-align:center;"><h3 style="color:#fff;">Nexa AI v3.0</h3></div></div>
+        <div id="sub-bantuan" class="sub-page"><div class="sub-header"><button onclick="tutupSubMenu()"><i class="fa-solid fa-arrow-left"></i></button><h2>Bantuan</h2></div><div class="sub-content"><p style="color:#fff;">Email: nexa123@gmail.com</p></div></div>
+        <div id="sub-pengaturan" class="sub-page"><div class="sub-header"><button onclick="tutupSubMenu()"><i class="fa-solid fa-arrow-left"></i></button><h2>Pengaturan</h2></div><div class="sub-content"><p style="color:#8a8f99;">Segera hadir.</p></div></div>
+
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('watchlist', this)">
+            <span><i class="fa-solid fa-list-ul"></i></span>Watchlist
+        </div>
+        <div class="nav-item" onclick="switchTab('quant', this)">
+            <span><i class="fa-solid fa-wand-magic-sparkles"></i></span>Quant
+        </div>
+        <div class="nav-item" onclick="switchTab('menu', this)">
+            <span><i class="fa-solid fa-bars"></i></span>Menu
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
